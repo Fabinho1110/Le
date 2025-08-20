@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L&F</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+     <div class="container">
+        
+    </div>
+    <div id="heart-container"></div>
+    
+
+    
+<div class="carousel-container">
+    <div class="carousel-slide">
+        <img src="IMG/foto1.jpg" alt="Foto 1">
+        <img src="IMG/foto2.jpg" alt="Foto 2">
+        <img src="IMG/foto3.jpg" alt="Foto 3">
+        <img src="IMG/foto4.jpg" alt="Foto 4">
+        <img src="IMG/foto5.jpg" alt="Foto 5">
+        <img src="IMG/foto6.jpg" alt="Foto 6">
+        <img src="IMG/foto8.jpg" alt="Foto 7">
+        <img src="IMG/foto10.jpg" alt="Foto 8">
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+</div>
+
+<!-- Música de fundo -->
+<audio id="musica" autoplay loop>
+    <source src="MSC.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+</audio>
+
+<script>
+   let counter = 0;
+const slide = document.querySelector('.carousel-slide');
+const images = document.querySelectorAll('.carousel-slide img');
+const containerWidth = document.querySelector('.carousel-container').clientWidth;
+
+function updateSlide() {
+    slide.style.transform = `translateX(-${containerWidth * counter}px)`;
+}
+
+document.querySelector('.next').addEventListener('click', () => {
+    counter = (counter + 1) % images.length;
+    updateSlide();
+});
+
+document.querySelector('.prev').addEventListener('click', () => {
+    counter = (counter - 1 + images.length) % images.length;
+    updateSlide();
+});
+
+const container = document.getElementById('heart-container');
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+  const size = 10 + Math.random() * 20;
+  heart.style.width = size + 'px';
+  heart.style.height = size + 'px';
+  container.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
